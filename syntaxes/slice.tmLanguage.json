@@ -15,11 +15,8 @@
             "patterns": [
                 {"include": "#standard"},
                 {"include": "#string-literal"},
-                {"include": "#compilation-mode"},
                 {"include": "#module-declaration"},
                 {"include": "#struct"},
-                {"include": "#class"},
-                {"include": "#exception"},
                 {"include": "#enum"},
                 {"include": "#interface"},
                 {"include": "#custom-type"},
@@ -47,7 +44,6 @@
             "patterns": [
                 {"include": "#documentation.param-tag"},
                 {"include": "#documentation.returns-tag"},
-                {"include": "#documentation.throws-tag"},
                 {"include": "#documentation.see-tag"},
                 {"include": "#documentation.text"}
             ]
@@ -97,29 +93,6 @@
             "patterns": [
                 {"include": "#documentation.identifier-with-section"},
                 {"include": "#documentation.section"},
-                {"include": "#error"}
-            ]
-        },
-        "documentation.throws-tag": {
-            "name": "meta.documentation.throws.slice",
-            "begin": "(@)throws\\b",
-            "end": "$",
-            "beginCaptures": {
-                "0": {"name": "keyword.other.documentation.throws.slice"},
-                "1": {"name": "punctuation.definition.annotation.documentation.slice"}
-            },
-            "patterns": [
-                {
-                    "begin": "(?:\\b|::)(?:\\w+(?:::)?)+\\b",
-                    "end": "$",
-                    "beginCaptures": {
-                        "0": {"patterns": [{"include": "#documentation.identifier"}]}
-                    },
-                    "patterns": [
-                        {"include": "#documentation.section"},
-                        {"include": "#error"}
-                    ]
-                },
                 {"include": "#error"}
             ]
         },
@@ -450,46 +423,6 @@
                 {"include": "#error"}
             ]
         },
-
-        "compilation-mode": {
-            "name": "meta.mode.slice",
-            "begin": "(?<!\\\\)\\bmode\\b",
-            "end": "$",
-            "beginCaptures": {
-                "0": {"name": "keyword.other.mode.slice"}
-            },
-            "patterns": [
-                {"include": "#standard"},
-                {
-                    "begin": "=",
-                    "end": "$",
-                    "beginCaptures": {
-                        "0": {"name": "keyword.operator.assignment.slice"}
-                    },
-                    "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?(\\w+)",
-                            "end": "$",
-                            "beginCaptures": {
-                                "1": {"patterns": [
-                                    {
-                                        "name": "variable.other.constant.mode.slice",
-                                        "match": "Slice1|Slice2"
-                                    },
-                                    {"include": "#error"}
-                                ]}
-                            },
-                            "patterns": [
-                                {"include": "#standard"}
-                            ]
-                        },
-                        {"include": "#error"}
-                    ]
-                },
-                {"include": "#error"}
-            ]
-        },
         "module-declaration": {
             "name": "meta.module.slice",
             "begin": "(?<!\\\\)\\bmodule\\b",
@@ -512,7 +445,6 @@
                 {"include": "#error"}
             ]
         },
-
         "struct": {
             "name": "meta.struct.slice",
             "begin": "(?<!\\\\)\\bstruct\\b",
@@ -538,78 +470,6 @@
                     ]
                 },
                 {"include": "#field-container"},
-                {"include": "#error"}
-            ]
-        },
-        "class": {
-            "name": "meta.class.slice",
-            "begin": "(?<!\\\\)\\bclass\\b",
-            "end": "}",
-            "beginCaptures": {
-                "0": {"name": "storage.type.class.slice"}
-            },
-            "endCaptures": {
-                "0": {"name": "punctuation.brace.close.slice"}
-            },
-            "patterns": [
-                {"include": "#standard"},
-                {
-                    "begin": "\\\\?\\b\\w+\\b",
-                    "end": "(?=})",
-                    "beginCaptures": {
-                        "0": {"patterns": [{"include": "#storage.identifier"}]}
-                    },
-                    "patterns": [
-                        {"include": "#standard"},
-                        {"include": "#id-value"},
-                        {"include": "#field-container-inheritance"},
-                        {"include": "#field-container"},
-                        {"include": "#error"}
-                    ]
-                },
-                {"include": "#field-container"},
-                {"include": "#error"}
-            ]
-        },
-        "exception": {
-            "name": "meta.exception.slice",
-            "begin": "(?<!\\\\)\\bexception\\b",
-            "end": "}",
-            "beginCaptures": {
-                "0": {"name": "storage.type.exception.slice"}
-            },
-            "endCaptures": {
-                "0": {"name": "punctuation.brace.close.slice"}
-            },
-            "patterns": [
-                {"include": "#standard"},
-                {
-                    "begin": "\\\\?\\b\\w+\\b",
-                    "end": "(?=})",
-                    "beginCaptures": {
-                        "0": {"patterns": [{"include": "#storage.identifier"}]}
-                    },
-                    "patterns": [
-                        {"include": "#standard"},
-                        {"include": "#field-container-inheritance"},
-                        {"include": "#field-container"},
-                        {"include": "#error"}
-                    ]
-                },
-                {"include": "#field-container"},
-                {"include": "#error"}
-            ]
-        },
-        "field-container-inheritance": {
-            "begin": ":",
-            "end": "(?=})",
-            "beginCaptures": {
-                "0": {"name": "punctuation.separator.colon.slice"}
-            },
-            "patterns": [
-                {"include": "#standard"},
-                {"include": "#field-container"},
-                {"include": "#type.identifier"},
                 {"include": "#error"}
             ]
         },
@@ -832,31 +692,6 @@
                     "name": "storage.modifier.stream.slice"
                 },
                 {
-                    "contentName": "meta.exception-list.slice",
-                    "begin": "\\b(throws)\\b\\s*(\\()",
-                    "end": "\\)",
-                    "beginCaptures": {
-                        "1": {"name": "storage.modifier.throws.slice"},
-                        "2": {"name": "punctuation.parenthesis.open.slice"}
-                    },
-                    "endCaptures": {
-                        "0": {"name": "punctuation.parenthesis.close.slice"}
-                    },
-                    "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "name": "punctuation.separator.comma.slice",
-                            "match": ","
-                        },
-                        {"include": "#storage.identifier"},
-                        {"include": "#slice"}
-                    ]
-                },
-                {
-                    "match": "\\bthrows\\b",
-                    "name": "storage.modifier.throws.slice"
-                },
-                {
                     "match": "->",
                     "name": "punctuation.definition.returns.slice"
                 },
@@ -1052,7 +887,7 @@
             ]
         },
         "type-keywords": {
-            "match": "(?<!\\\\)\\b(?:(bool)|(int8)|(uint8)|(int16)|(uint16)|(int32)|(uint32)|(varint32)|(varuint32)|(int64)|(uint64)|(varint62)|(varuint62)|(float32)|(float64)|(string)|(AnyClass)|(Sequence)|(Dictionary)|(Result))\\b",
+            "match": "(?<!\\\\)\\b(?:(bool)|(int8)|(uint8)|(int16)|(uint16)|(int32)|(uint32)|(varint32)|(varuint32)|(int64)|(uint64)|(varint62)|(varuint62)|(float32)|(float64)|(string)|(Sequence)|(Dictionary)|(Result))\\b",
             "captures": {
                 "1": {"name": "storage.type.bool.slice"},
                 "2": {"name": "storage.type.int8.slice"},
@@ -1070,14 +905,13 @@
                 "14": {"name": "storage.type.float32.slice"},
                 "15": {"name": "storage.type.float64.slice"},
                 "16": {"name": "storage.type.string.slice"},
-                "17": {"name": "storage.type.AnyClass.slice"},
-                "18": {"name": "storage.type.sequence.slice"},
-                "19": {"name": "storage.type.dictionary.slice"},
-                "20": {"name": "storage.type.result.slice"}
+                "17": {"name": "storage.type.sequence.slice"},
+                "18": {"name": "storage.type.dictionary.slice"},
+                "19": {"name": "storage.type.result.slice"}
             }
         },
         "modifier-keywords": {
-            "match": "(?<!\\\\)\\b(?:(compact)|(idempotent)|(stream)|(tag\\([-\\w]+\\))|(throws)|(unchecked))(\\b|(?<=\\W))",
+            "match": "(?<!\\\\)\\b(?:(compact)|(idempotent)|(stream)|(tag\\([-\\w]+\\))|(unchecked))(\\b|(?<=\\W))",
             "captures": {
                 "1": {"name": "storage.modifier.compact.slice"},
                 "2": {"name": "storage.modifier.idempotent.slice"},
@@ -1086,13 +920,12 @@
                     "name": "meta.tag.slice",
                     "patterns": [{"include": "#tag"}]
                 },
-                "5": {"name": "storage.modifier.throws.slice"},
-                "6": {"name": "storage.modifier.unchecked.slice"}
+                "5": {"name": "storage.modifier.unchecked.slice"}
             }
         },
         "reserved-identifiers": {
             "name": "invalid.illegal.identifier.slice",
-            "match": "(?<!\\\\)\\b(?:module|struct|exception|class|interface|enum|custom|typealias|Sequence|Dictionary|Result|bool|int8|uint8|int16|uint16|int32|uint32|varint32|varuint32|int64|uint64|varint62|varuint62|float32|float64|string|AnyClass|compact|idempotent|mode|stream|tag|throws|unchecked)\\b"
+            "match": "(?<!\\\\)\\b(?:module|struct|interface|enum|custom|typealias|Sequence|Dictionary|Result|bool|int8|uint8|int16|uint16|int32|uint32|varint32|varuint32|int64|uint64|varint62|varuint62|float32|float64|string|compact|idempotent|stream|tag|unchecked)\\b"
         },
         "tag": {
             "begin": "\\b(tag)\\s*(?=\\()",
