@@ -3,7 +3,7 @@
 # Cargo and TARGET_DIR resolve from the crate folder.
 cd "$(dirname "$0")" || exit 1
 
-# An array of the target triples
+# The target triples we ship; keep these in sync with '.github/workflows/vsix.yml'.
 TARGETS=(
   "x86_64-apple-darwin"
   "aarch64-apple-darwin"
@@ -16,34 +16,36 @@ TARGETS=(
 # The extension packages the binaries from its own server/target folder.
 TARGET_DIR=../vscode-extension/server/target
 
-export CROSS_CONTAINER_OPTS="--platform linux/amd64"
-
-# cross has no Docker image for the Apple and MSVC targets, so they only build
-# on their own platform, where cross falls back to the host toolchain.
-case "$(uname -s)" in
-  Darwin) HOST_OS="apple-darwin" ;;
-  MINGW* | MSYS* | CYGWIN*) HOST_OS="pc-windows-msvc" ;;
-esac
-
-# The ARM64 Windows target also needs the MSVC ARM64 build tools; this is empty without them.
-VSWHERE="/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"
-ARM64_TOOLS=$("$VSWHERE" -latest -products '*' -property installationPath   -requires Microsoft.VisualStudio.Component.VC.Tools.ARM64 2> /dev/null)
-
-cargo install cross || exit 1
-
-# Loop through each target and build
-for TARGET in "${TARGETS[@]}"; do
-  case "$TARGET" in
-    *-apple-darwin | *-pc-windows-msvc)
-      if [[ "$TARGET" != *-"$HOST_OS" || ("$TARGET" == aarch64-pc-windows-msvc && -z "$ARM64_TOOLS") ]]; then
-        echo "Skipping $TARGET: it can't be built on this machine."
-        continue
-      fi
-      # The host toolchain needs the target's standard library.
-      rustup target add "$TARGET" || exit 1
-      ;;
+# Prints why this machine can't build the given target, or prints nothing if it can.
+why_not() {
+  case "$1" in
+    *-linux-gnu) docker info &> /dev/null || echo "Docker isn't running" ;;
+    *-apple-darwin) [[ "$OSTYPE" == darwin* ]] || echo "it only builds on macOS" ;;
+    *-windows-msvc)
+      [[ "$OSTYPE" == msys || "$OSTYPE" == cygwin ]] || { echo "it only builds on Windows"; return; }
+      local vswhere="$(cygpath -F 42)/Microsoft Visual Studio/Installer/vswhere.exe" # 42 = Program Files (x86)
+      [[ "$1" != aarch64-* || -n $("$vswhere" -latest -products '*' -property installationPath \
+        -requires Microsoft.VisualStudio.Component.VC.Tools.ARM64 2> /dev/null) ]] ||
+        echo "the MSVC ARM64 build tools aren't installed" ;;
   esac
+}
 
+# Install the cargo 'cross' tool if it isn't already installed.
+export CROSS_CONTAINER_OPTS="--platform linux/amd64"
+command -v cross > /dev/null || cargo install cross || exit 1
+
+for TARGET in "${TARGETS[@]}"; do
+  # Check if this target should be skipped for the machine we're running on.
+  REASON=$(why_not "$TARGET")
+  if [[ -n "$REASON" ]]; then
+    echo "Skipping '$TARGET' because $REASON."
+    continue
+  fi
+
+  # cross builds the Linux targets in Docker; the rest build natively and need the target's standard library.
   echo "Building for $TARGET..."
-  cross build --release --target "$TARGET" --target-dir "$TARGET_DIR" || exit 1
+  [[ "$TARGET" == *-linux-gnu ]] && CARGO=cross || { CARGO=cargo; rustup target add "$TARGET"; }
+  $CARGO build --release --target "$TARGET" --target-dir "$TARGET_DIR" || STATUS=1
 done
+
+exit "${STATUS:-0}"

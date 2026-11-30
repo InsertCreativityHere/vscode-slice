@@ -99,7 +99,6 @@ export async function activate(context: ExtensionContext) {
   // Start the language server.
   try {
     // Determine the platform and architecture, then set the command
-
     const isProduction = process.env.NODE_ENV === "production";
     const serverPath = isProduction
       ? context.extensionPath + process.env.SERVER_PATH
