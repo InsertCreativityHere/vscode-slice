@@ -9,8 +9,6 @@ import {
   ServerOptions,
 } from "vscode-languageclient/node";
 
-import { existsSync } from "fs";
-
 // Create an output channel for the language server's trace information.
 const traceOutputChannel = window.createOutputChannel("Slice");
 
@@ -101,7 +99,6 @@ export async function activate(context: ExtensionContext) {
   // Start the language server.
   try {
     // Determine the platform and architecture, then set the command
-    let command: string;
 
     const isProduction = process.env.NODE_ENV === "production";
     const serverPath = isProduction
@@ -111,23 +108,15 @@ export async function activate(context: ExtensionContext) {
       ? context.extensionPath + process.env.BUILT_IN_SLICE_PATH
       : process.env.BUILT_IN_SLICE_PATH;
 
+    let command: string;
     if (isProduction) {
       const archPathComponent = process.arch === "arm64" ? "aarch64" : "x86_64";
-
       switch (process.platform) {
         case "darwin": // macOS
           command = `${serverPath}${archPathComponent}-apple-darwin/release/slice-language-server`;
           break;
         case "win32": // Windows
-          let commands = [
-            `${serverPath}${archPathComponent}-pc-windows-msvc/release/slice-language-server.exe`,
-            `${serverPath}${archPathComponent}-pc-windows-gnu/release/slice-language-server.exe`,
-          ];
-
-          command = commands.find((command) => {
-            return existsSync(command);
-          });
-
+          command = `${serverPath}${archPathComponent}-pc-windows-msvc/release/slice-language-server.exe`;
           break;
         case "linux": // Linux
           command = `${serverPath}${archPathComponent}-unknown-linux-gnu/release/slice-language-server`;
