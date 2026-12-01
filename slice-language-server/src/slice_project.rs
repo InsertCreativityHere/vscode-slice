@@ -12,7 +12,8 @@ use std::path::PathBuf;
 
 #[derive(Debug, Default)]
 pub struct CompilationData {
-    pub ast: Ast,
+    #[expect(dead_code, reason = "owns the definitions that `files` references")]
+    ast: Ast,
     pub files: HashMap<PathBuf, SliceFile>,
 }
 
