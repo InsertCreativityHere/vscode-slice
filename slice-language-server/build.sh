@@ -27,7 +27,8 @@ why_not() {
   [[ "$1" == "$HOST" ]] && return
   case "$1" in
     *-linux-gnu)
-      command -v "${1%%-*}-linux-gnu-gcc" > /dev/null || echo "'${1%%-*}-linux-gnu-gcc' isn't installed" ;;
+      local gcc="${1%%-*}-linux-gnu-gcc"
+      [[ $("$gcc" -print-file-name=crt1.o 2> /dev/null) == /* ]] || echo "'$gcc' or its C library isn't installed" ;;
     *-windows-msvc)
       local tools=x86.x64 vswhere
       [[ "$1" == aarch64-* ]] && tools=ARM64

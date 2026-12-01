@@ -24,9 +24,9 @@ To build it there, run the following command from the repository root:
 ```shell
 cargo build --release --target <TARGET> --manifest-path slice-language-server/Cargo.toml --target-dir vscode-extension/server/target
 ```
-Where `TARGET` is one of the following architectures the extension supports:
+Where `TARGET` is one of the following targets the extension supports:
 `x86_64-apple-darwin`, `aarch64-apple-darwin`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-pc-windows-msvc`, or `aarch64-pc-windows-msvc`.
-Alternatively, you can run `slice-language-server/build.sh` which will build the server for all the targets it can.
+Alternatively, you can run `slice-language-server/build.sh` which will build the server for the current OS's targets.
 
 To create an extension supported on multiple platforms, the server will need to be built multiple times,
 each time targeting another platform architecture.

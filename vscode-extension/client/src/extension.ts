@@ -90,6 +90,7 @@ export async function activate(context: ExtensionContext) {
 
   // Don't activate the extension if languageServer.enabled is false.
   const config = workspace.getConfiguration("slice");
+  const configuration_sets = config.get<any[]>("configurations");
   const enableLanguageServer = config.get<boolean>("languageServer.enabled");
   if (!enableLanguageServer) {
     logMessage("Language server initially disabled.");
@@ -104,9 +105,12 @@ export async function activate(context: ExtensionContext) {
       linux: "unknown-linux-gnu",
     };
 
-    let serverPath: string = process.env.SERVER_PATH ?? "";
-    let builtInSlicePath: string = process.env.BUILT_IN_SLICE_PATH ?? "";
     const env = { ...process.env };
+    let serverPath = process.env.SERVER_PATH;
+    let builtInSlicePath = process.env.BUILT_IN_SLICE_PATH;
+    if (!serverPath || !builtInSlicePath) {
+      throw new Error("SERVER_PATH and BUILT_IN_SLICE_PATH must both be set.");
+    }
 
     const isProduction = process.env.NODE_ENV === "production";
     if (isProduction) {
@@ -129,9 +133,6 @@ export async function activate(context: ExtensionContext) {
     };
 
     const serverOptions: ServerOptions = { run, debug: run };
-
-    const config = workspace.getConfiguration("slice");
-    const configuration_sets = config.get<any[]>("configurations");
 
     // Configure the language client options.
     const clientOptions: LanguageClientOptions = {
