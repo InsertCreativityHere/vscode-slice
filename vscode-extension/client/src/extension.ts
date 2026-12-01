@@ -96,42 +96,36 @@ export async function activate(context: ExtensionContext) {
     return;
   }
 
-  // Start the language server.
+  // Find and start the language server.
   try {
-    // Determine the platform and architecture, then set the command
-    const isProduction = process.env.NODE_ENV === "production";
-    const serverPath = isProduction
-      ? context.extensionPath + process.env.SERVER_PATH
-      : process.env.SERVER_PATH + "debug/slice-language-server";
-    const builtInSlicePath = isProduction
-      ? context.extensionPath + process.env.BUILT_IN_SLICE_PATH
-      : process.env.BUILT_IN_SLICE_PATH;
+    const targets = {
+      darwin: "apple-darwin",
+      win32: "pc-windows-msvc",
+      linux: "unknown-linux-gnu",
+    };
 
-    let command: string;
+    let serverPath: string = process.env.SERVER_PATH ?? "";
+    let builtInSlicePath: string = process.env.BUILT_IN_SLICE_PATH ?? "";
+    const env = { ...process.env };
+
+    const isProduction = process.env.NODE_ENV === "production";
     if (isProduction) {
-      const archPathComponent = process.arch === "arm64" ? "aarch64" : "x86_64";
-      switch (process.platform) {
-        case "darwin": // macOS
-          command = `${serverPath}${archPathComponent}-apple-darwin/release/slice-language-server`;
-          break;
-        case "win32": // Windows
-          command = `${serverPath}${archPathComponent}-pc-windows-msvc/release/slice-language-server.exe`;
-          break;
-        case "linux": // Linux
-          command = `${serverPath}${archPathComponent}-unknown-linux-gnu/release/slice-language-server`;
-          break;
-        default:
-          throw new Error(`Unsupported platform: ${process.platform}`);
+      const target = targets[process.platform];
+      if (!target) {
+        throw new Error(`Unsupported platform: ${process.platform}`);
       }
+      const arch = process.arch === "arm64" ? "aarch64" : "x86_64";
+      serverPath = context.extensionPath + `${serverPath}${arch}-${target}/release`;
+      builtInSlicePath = context.extensionPath + builtInSlicePath;
     } else {
-      command = serverPath;
+      serverPath += "debug";
+      env.RUST_LOG = "debug";
     }
 
+    const ext = process.platform === "win32" ? ".exe" : "";
     const run: Executable = {
-      command,
-      options: {
-        env: { ...process.env, ...(isProduction ? {} : { RUST_LOG: "debug" }) },
-      },
+      command: `${serverPath}/slice-language-server${ext}`,
+      options: { env },
     };
 
     const serverOptions: ServerOptions = { run, debug: run };
