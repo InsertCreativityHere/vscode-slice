@@ -901,13 +901,10 @@
                                 {"include": "#standard"},
                                 {
                                     "begin": "(?<!\\\\)(?:(\\bextends\\b)|(:))",
-                                    "end": "(?=})|((?=;))",
+                                    "end": "(?=})|(?=;)",
                                     "beginCaptures": {
                                         "1": {"name": "storage.modifier.extends.ice"},
                                         "2": {"name": "punctuation.separator.modifier.extends.ice"}
-                                    },
-                                    "endCaptures": {
-                                        "1": {"name": "invalid.illegal.missing-brace.ice"}
                                     },
                                     "patterns": [
                                         {"include": "#standard"},
@@ -1144,8 +1141,8 @@
                             "patterns": [
                                 {"include": "#standard"},
                                 {
-                                    "begin": "(\\()\\s*([\\w:\\\\]+)\\s*(\\))",
-                                    "end": "(?=})|((?=;))",
+                                    "begin": "(\\()\\s*((-|\\+)?[\\w:\\\\]*)\\s*(\\))",
+                                    "end": "(?=})|(?=;)",
                                     "beginCaptures": {
                                         "1": {"name": "punctuation.section.group.compact-id.begin.ice"},
                                         "2": {
@@ -1153,13 +1150,11 @@
                                                 {"include": "#constant.numeric.dec"},
                                                 {"include": "#constant.numeric.hex"},
                                                 {"include": "#constant.numeric.oct"},
-                                                {"include": "#constant.named"}
+                                                {"include": "#constant.named"},
+                                                {"include": "#invalid"}
                                             ]
                                         },
                                         "3": {"name": "punctuation.section.group.compact-id.end.ice"}
-                                    },
-                                    "endCaptures": {
-                                        "1": {"name": "invalid.illegal.missing-brace.ice"}
                                     },
                                     "patterns": [
                                         {"include": "#standard"},
@@ -1180,13 +1175,10 @@
         },
         "storage.class.extends": {
             "begin": "(?<!\\\\)(?:(\\bextends\\b)|(:))",
-            "end": "(?=})|((?=;))",
+            "end": "(?=})|(?=;)",
             "beginCaptures": {
                 "1": {"name": "storage.modifier.extends.ice"},
                 "2": {"name": "punctuation.separator.modifier.extends.ice"}
-            },
-            "endCaptures": {
-                "1": {"name": "invalid.illegal.missing-brace.ice"}
             },
             "patterns": [
                 {"include": "#standard"},
@@ -1210,12 +1202,9 @@
         },
         "storage.class.implements": {
             "begin": "(?<!\\\\)(\\bimplements\\b)",
-            "end": "(?=})|((?=;))",
+            "end": "(?=})|(?=;)",
             "beginCaptures": {
                 "1": {"name": "storage.modifier.implements.ice"}
-            },
-            "endCaptures": {
-                "1": {"name": "invalid.illegal.missing-brace.ice"}
             },
             "patterns": [
                 {"include": "#standard"},
@@ -1680,7 +1669,7 @@
                         "5": {
                             "patterns": [
                                 {
-                                    "match": "(optional)\\s*(\\()\\s*([-\\w:\\\\]*)\\s*(\\))",
+                                    "match": "(optional)\\s*(\\()\\s*((-|\\+)?[\\w:\\\\]*)\\s*(\\))",
                                     "captures": {
                                         "1": {"name": "storage.modifier.optional.ice"},
                                         "2": {"name": "punctuation.section.group.optional.begin.ice"},
@@ -1689,7 +1678,8 @@
                                                 {"include": "#constant.numeric.oct"},
                                                 {"include": "#constant.numeric.dec"},
                                                 {"include": "#constant.numeric.hex"},
-                                                {"include": "#constant.named"}
+                                                {"include": "#constant.named"},
+                                                {"include": "#invalid"}
                                             ]
                                         },
                                         "4": {"name": "punctuation.section.group.optional.end.ice"}
