@@ -9,8 +9,6 @@ import {
   ServerOptions,
 } from "vscode-languageclient/node";
 
-import { existsSync } from "fs";
-
 // Create an output channel for the language server's trace information.
 const traceOutputChannel = window.createOutputChannel("Slice");
 
@@ -92,64 +90,49 @@ export async function activate(context: ExtensionContext) {
 
   // Don't activate the extension if languageServer.enabled is false.
   const config = workspace.getConfiguration("slice");
+  const configuration_sets = config.get<any[]>("configurations");
   const enableLanguageServer = config.get<boolean>("languageServer.enabled");
   if (!enableLanguageServer) {
     logMessage("Language server initially disabled.");
     return;
   }
 
-  // Start the language server.
+  // Find and start the language server.
   try {
-    // Determine the platform and architecture, then set the command
-    let command: string;
+    const targets = {
+      darwin: "apple-darwin",
+      win32: "pc-windows-msvc",
+      linux: "unknown-linux-gnu",
+    };
 
-    const isProduction = process.env.NODE_ENV === "production";
-    const serverPath = isProduction
-      ? context.extensionPath + process.env.SERVER_PATH
-      : process.env.SERVER_PATH + "debug/slice-language-server";
-    const builtInSlicePath = isProduction
-      ? context.extensionPath + process.env.BUILT_IN_SLICE_PATH
-      : process.env.BUILT_IN_SLICE_PATH;
-
-    if (isProduction) {
-      const archPathComponent = process.arch === "arm64" ? "aarch64" : "x86_64";
-
-      switch (process.platform) {
-        case "darwin": // macOS
-          command = `${serverPath}${archPathComponent}-apple-darwin/release/slice-language-server`;
-          break;
-        case "win32": // Windows
-          let commands = [
-            `${serverPath}${archPathComponent}-pc-windows-msvc/release/slice-language-server.exe`,
-            `${serverPath}${archPathComponent}-pc-windows-gnu/release/slice-language-server.exe`,
-          ];
-
-          command = commands.find((command) => {
-            return existsSync(command);
-          });
-
-          break;
-        case "linux": // Linux
-          command = `${serverPath}${archPathComponent}-unknown-linux-gnu/release/slice-language-server`;
-          break;
-        default:
-          throw new Error(`Unsupported platform: ${process.platform}`);
-      }
-    } else {
-      command = serverPath;
+    const env = { ...process.env };
+    let serverPath = process.env.SERVER_PATH;
+    let builtInSlicePath = process.env.BUILT_IN_SLICE_PATH;
+    if (!serverPath || !builtInSlicePath) {
+      throw new Error("SERVER_PATH and BUILT_IN_SLICE_PATH must both be set.");
     }
 
+    const isProduction = process.env.NODE_ENV === "production";
+    if (isProduction) {
+      const target = targets[process.platform];
+      if (!target) {
+        throw new Error(`Unsupported platform: ${process.platform}`);
+      }
+      const arch = process.arch === "arm64" ? "aarch64" : "x86_64";
+      serverPath = context.extensionPath + `${serverPath}${arch}-${target}/release`;
+      builtInSlicePath = context.extensionPath + builtInSlicePath;
+    } else {
+      serverPath += "debug";
+      env.RUST_LOG = "debug";
+    }
+
+    const ext = process.platform === "win32" ? ".exe" : "";
     const run: Executable = {
-      command,
-      options: {
-        env: { ...process.env, ...(isProduction ? {} : { RUST_LOG: "debug" }) },
-      },
+      command: `${serverPath}/slice-language-server${ext}`,
+      options: { env },
     };
 
     const serverOptions: ServerOptions = { run, debug: run };
-
-    const config = workspace.getConfiguration("slice");
-    const configuration_sets = config.get<any[]>("configurations");
 
     // Configure the language client options.
     const clientOptions: LanguageClientOptions = {
