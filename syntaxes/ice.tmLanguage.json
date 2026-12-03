@@ -1141,7 +1141,7 @@
                             "patterns": [
                                 {"include": "#standard"},
                                 {
-                                    "begin": "(\\()\\s*((-|\\+)?[\\w:\\\\]*)\\s*(\\))",
+                                    "begin": "(\\()\\s*([-+]?[\\w:\\\\]*)\\s*(\\))",
                                     "end": "(?=})|(?=;)",
                                     "beginCaptures": {
                                         "1": {"name": "punctuation.section.group.compact-id.begin.ice"},
@@ -1669,7 +1669,7 @@
                         "5": {
                             "patterns": [
                                 {
-                                    "match": "(optional)\\s*(\\()\\s*((-|\\+)?[\\w:\\\\]*)\\s*(\\))",
+                                    "match": "(optional)\\s*(\\()\\s*([-+]?[\\w:\\\\]*)\\s*(\\))",
                                     "captures": {
                                         "1": {"name": "storage.modifier.optional.ice"},
                                         "2": {"name": "punctuation.section.group.optional.begin.ice"},
