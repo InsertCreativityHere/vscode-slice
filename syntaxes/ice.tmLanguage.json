@@ -1220,20 +1220,7 @@
                         "2": {"name": "invalid.illegal.missing.semicolon.ice"}
                     },
                     "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?\\b\\w+\\b",
-                            "end": "(?=;|})",
-                            "beginCaptures": {
-                                "0": {
-                                    "name": "entity.name.bool.ice",
-                                    "patterns": [{"include": "#storage.identifier"}]
-                                }
-                            },
-                            "patterns": [
-                                {"include": "#storage.basic.assignment"}
-                            ]
-                        }
+                        {"include": "#storage.basic.names"}
                     ]
                 },
                 {
@@ -1248,20 +1235,7 @@
                         "2": {"name": "invalid.illegal.missing.semicolon.ice"}
                     },
                     "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?\\b\\w+\\b",
-                            "end": "(?=;|})",
-                            "beginCaptures": {
-                                "0": {
-                                    "name": "entity.name.byte.ice",
-                                    "patterns": [{"include": "#storage.identifier"}]
-                                }
-                            },
-                            "patterns": [
-                                {"include": "#storage.basic.assignment"}
-                            ]
-                        }
+                        {"include": "#storage.basic.names"}
                     ]
                 },
                 {
@@ -1276,20 +1250,7 @@
                         "2": {"name": "invalid.illegal.missing.semicolon.ice"}
                     },
                     "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?\\b\\w+\\b",
-                            "end": "(?=;|})",
-                            "beginCaptures": {
-                                "0": {
-                                    "name": "entity.name.short.ice",
-                                    "patterns": [{"include": "#storage.identifier"}]
-                                }
-                            },
-                            "patterns": [
-                                {"include": "#storage.basic.assignment"}
-                            ]
-                        }
+                        {"include": "#storage.basic.names"}
                     ]
                 },
                 {
@@ -1304,20 +1265,7 @@
                         "2": {"name": "invalid.illegal.missing.semicolon.ice"}
                     },
                     "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?\\b\\w+\\b",
-                            "end": "(?=;|})",
-                            "beginCaptures": {
-                                "0": {
-                                    "name": "entity.name.int.ice",
-                                    "patterns": [{"include": "#storage.identifier"}]
-                                }
-                            },
-                            "patterns": [
-                                {"include": "#storage.basic.assignment"}
-                            ]
-                        }
+                        {"include": "#storage.basic.names"}
                     ]
                 },
                 {
@@ -1332,20 +1280,7 @@
                         "2": {"name": "invalid.illegal.missing.semicolon.ice"}
                     },
                     "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?\\b\\w+\\b",
-                            "end": "(?=;|})",
-                            "beginCaptures": {
-                                "0": {
-                                    "name": "entity.name.long.ice",
-                                    "patterns": [{"include": "#storage.identifier"}]
-                                }
-                            },
-                            "patterns": [
-                                {"include": "#storage.basic.assignment"}
-                            ]
-                        }
+                        {"include": "#storage.basic.names"}
                     ]
                 },
                 {
@@ -1360,20 +1295,7 @@
                         "2": {"name": "invalid.illegal.missing.semicolon.ice"}
                     },
                     "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?\\b\\w+\\b",
-                            "end": "(?=;|})",
-                            "beginCaptures": {
-                                "0": {
-                                    "name": "entity.name.float.ice",
-                                    "patterns": [{"include": "#storage.identifier"}]
-                                }
-                            },
-                            "patterns": [
-                                {"include": "#storage.basic.assignment"}
-                            ]
-                        }
+                        {"include": "#storage.basic.names"}
                     ]
                 },
                 {
@@ -1388,20 +1310,7 @@
                         "2": {"name": "invalid.illegal.missing.semicolon.ice"}
                     },
                     "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?\\b\\w+\\b",
-                            "end": "(?=;|})",
-                            "beginCaptures": {
-                                "0": {
-                                    "name": "entity.name.double.ice",
-                                    "patterns": [{"include": "#storage.identifier"}]
-                                }
-                            },
-                            "patterns": [
-                                {"include": "#storage.basic.assignment"}
-                            ]
-                        }
+                        {"include": "#storage.basic.names"}
                     ]
                 },
                 {
@@ -1416,20 +1325,7 @@
                         "2": {"name": "invalid.illegal.missing.semicolon.ice"}
                     },
                     "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?\\b\\w+\\b",
-                            "end": "(?=;|})",
-                            "beginCaptures": {
-                                "0": {
-                                    "name": "entity.name.string.ice",
-                                    "patterns": [{"include": "#storage.identifier"}]
-                                }
-                            },
-                            "patterns": [
-                                {"include": "#storage.basic.assignment"}
-                            ]
-                        }
+                        {"include": "#storage.basic.names"}
                     ]
                 },
                 {
@@ -1444,20 +1340,7 @@
                         "2": {"name": "invalid.illegal.missing.semicolon.ice"}
                     },
                     "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?\\b\\w+\\b",
-                            "end": "(?=;|})",
-                            "beginCaptures": {
-                                "0": {
-                                    "name": "entity.name.object.ice",
-                                    "patterns": [{"include": "#storage.identifier"}]
-                                }
-                            },
-                            "patterns": [
-                                {"include": "#storage.basic.assignment"}
-                            ]
-                        }
+                        {"include": "#storage.basic.names"}
                     ]
                 },
                 {
@@ -1472,20 +1355,7 @@
                         "2": {"name": "invalid.illegal.missing.semicolon.ice"}
                     },
                     "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?\\b\\w+\\b",
-                            "end": "(?=;|})",
-                            "beginCaptures": {
-                                "0": {
-                                    "name": "entity.name.localobject.ice",
-                                    "patterns": [{"include": "#storage.identifier"}]
-                                }
-                            },
-                            "patterns": [
-                                {"include": "#storage.basic.assignment"}
-                            ]
-                        }
+                        {"include": "#storage.basic.names"}
                     ]
                 },
                 {
@@ -1500,20 +1370,7 @@
                         "2": {"name": "invalid.illegal.missing.semicolon.ice"}
                     },
                     "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?\\b\\w+\\b",
-                            "end": "(?=;|})",
-                            "beginCaptures": {
-                                "0": {
-                                    "name": "entity.name.value.ice",
-                                    "patterns": [{"include": "#storage.identifier"}]
-                                }
-                            },
-                            "patterns": [
-                                {"include": "#storage.basic.assignment"}
-                            ]
-                        }
+                        {"include": "#storage.basic.names"}
                     ]
                 },
                 {
@@ -1528,20 +1385,25 @@
                         "2": {"name": "invalid.illegal.missing.semicolon.ice"}
                     },
                     "patterns": [
-                        {"include": "#standard"},
-                        {
-                            "begin": "\\\\?\\b\\w+\\b",
-                            "end": "(?=;|})",
-                            "beginCaptures": {
-                                "0": {
-                                    "name": "entity.name.ice",
-                                    "patterns": [{"include": "#storage.identifier"}]
-                                }
-                            },
-                            "patterns": [
-                                {"include": "#storage.basic.assignment"}
-                            ]
+                        {"include": "#storage.basic.names"}
+                    ]
+                }
+            ]
+        },
+        "storage.basic.names": {
+            "patterns": [
+                {"include": "#standard"},
+                {
+                    "begin": "\\\\?\\b\\w+\\b",
+                    "end": "(?=;|})",
+                    "beginCaptures": {
+                        "0": {
+                            "name": "entity.name.ice",
+                            "patterns": [{"include": "#storage.identifier"}]
                         }
+                    },
+                    "patterns": [
+                        {"include": "#storage.basic.assignment"}
                     ]
                 }
             ]
