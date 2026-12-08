@@ -161,7 +161,7 @@
                 {"include": "#documentation.inline-tags"},
                 {
                     "name": "text.slice",
-                    "match": "[^{]+|."
+                    "match": "[^{\\n]+|."
                 }
             ]
         },
