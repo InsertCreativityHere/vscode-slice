@@ -1,7 +1,6 @@
 [package]
 name = "slice-language-server"
 version = "0.1.1"
-authors = ["ZeroC Inc."]
 license = "BSD-3-Clause"
 edition = "2021"
 repository = "https://github.com/zeroc-ice/slice-tools"
