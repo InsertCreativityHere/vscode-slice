@@ -1,6 +1,6 @@
 // Copyright (c) ZeroC, Inc.
 
-import { workspace, ExtensionContext, window } from "vscode";
+import { workspace, Disposable, ExtensionContext, window } from "vscode";
 import {
   Executable,
   LanguageClient,
@@ -40,8 +40,8 @@ const restartLanguageServer = async (context: ExtensionContext) => {
 /**
  * Set up handling for configuration changes.
  */
-const handleConfigurationChanges = (context: ExtensionContext) => {
-  workspace.onDidChangeConfiguration(async (event) => {
+const handleConfigurationChanges = (context: ExtensionContext): Disposable => {
+  return workspace.onDidChangeConfiguration(async (event) => {
     // Check if any configuration under 'slice' has changed
     if (event.affectsConfiguration("slice")) {
       const config = workspace.getConfiguration("slice");
@@ -86,14 +86,14 @@ const handleConfigurationChanges = (context: ExtensionContext) => {
 export async function activate(context: ExtensionContext) {
   traceOutputChannel.info("Activating extension...");
 
-  handleConfigurationChanges(context);
+  context.subscriptions.push(handleConfigurationChanges(context));
   traceOutputChannel.info("Successfully registered extension listeners.");
 
   const isLanguageServerEnabled = workspace.getConfiguration("slice").get<boolean>("languageServer.enabled");
   if (isLanguageServerEnabled) {
-    startLanguageServer(context);
+    await startLanguageServer(context);
   } else {
-    traceOutputChannel.info("Skipping language server initializtion due to 'languageServer.enabled'.");
+    traceOutputChannel.info("Skipping language server initialization due to 'languageServer.enabled'.");
   }
 }
 
