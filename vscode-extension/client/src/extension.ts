@@ -34,7 +34,7 @@ const restartLanguageServer = async (context: ExtensionContext) => {
     client = undefined;
   }
 
-  await activate(context);
+  await startLanguageServer(context);
 };
 
 /**
@@ -87,17 +87,26 @@ export async function activate(context: ExtensionContext) {
   traceOutputChannel.info("Activating extension...");
 
   handleConfigurationChanges(context);
+  traceOutputChannel.info("Successfully registered extension listeners.");
 
-  // Don't activate the extension if languageServer.enabled is false.
+  const isLanguageServerEnabled = workspace.getConfiguration("slice").get<boolean>("languageServer.enabled");
+  if (isLanguageServerEnabled) {
+    startLanguageServer(context);
+  } else {
+    traceOutputChannel.info("Skipping language server initializtion due to 'languageServer.enabled'.");
+  }
+}
+
+/**
+ * Find and start the Slice language server.
+ * @param {ExtensionContext} context - The extension context.
+ */
+async function startLanguageServer(context: ExtensionContext) {
+  traceOutputChannel.info("Starting Slice language server...");
+
   const config = workspace.getConfiguration("slice");
   const configuration_sets = config.get<unknown[]>("configurations");
-  const enableLanguageServer = config.get<boolean>("languageServer.enabled");
-  if (!enableLanguageServer) {
-    traceOutputChannel.info("Language server initially disabled.");
-    return;
-  }
 
-  // Find and start the language server.
   try {
     const targets: Partial<Record<NodeJS.Platform, string>> = {
       darwin: "apple-darwin",
